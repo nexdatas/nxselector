@@ -1,5 +1,6 @@
 2026-12-07 Jan Kotanski <jankotan@gmail.com>
 	* add the Units field of channel properties, i.e. the data_units channel property of NXSRecSelector 4.19.0, to the property dialog of channels and to the Properties table (#3)
+	* describe in the ValueRefPattern tooltip that h5file references are stored as HDF5 virtual datasets (nxsrecselector#144)
 	* tagged as v3.29.0
 
 2026-11-27 Jan Kotanski <jankotan@gmail.com>

@@ -310,7 +310,7 @@
         <item>
          <widget class="QLabel" name="refpatternLabel">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
           <property name="text">
            <string>ValueRefPattern:</string>
@@ -323,7 +323,7 @@
         <item>
          <widget class="QLineEdit" name="refpatternLineEdit">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>
