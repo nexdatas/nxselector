@@ -78,6 +78,51 @@ class FakeGroupsDlg(object):
         self.dirty = True
 
 
+class FailingState(FakeState):
+    """ server state stand-in which cannot create some datasources """
+
+    def __init__(self):
+        FakeState.__init__(self)
+        self.cpgroup = {}
+        self.dsgroup = {}
+        self.orderedchannels = []
+        self.acqchannels = []
+
+    def createDataSources(self, datasources):
+        self.created.append(dict(datasources))
+        # only datasources of tango attributes are created
+        self.avdslist.extend(
+            name for name, source in datasources.items()
+            if source.count("/") >= 3)
+        raise Exception(
+            "CreateDataSources: cannot create datasources of mybad: Path")
+
+
+class FakeGroupsDlg2(FakeGroupsDlg):
+    """ groups dialog stand-in creating a good and a bad datasource """
+
+    def exec_(self):
+        self.newdatasources = {"mypath": "haso:10000/p/dev/1/Path",
+                               "mybad": "Path"}
+        self.datasources["mypath"] = True
+        self.datasources["mybad"] = True
+        self.dirty = True
+
+
+class FakeMessageBox(object):
+    """ message box stand-in """
+
+    warnings = []
+
+    @classmethod
+    def getText(cls, default, error=None):
+        return str(error) if error is not None else default
+
+    @classmethod
+    def warning(cls, parent, title, text, detailedText=None, icon=None):
+        cls.warnings.append((title, text))
+
+
 class UI(object):
     storage = None
 
@@ -123,6 +168,37 @@ class DescErrorsTest(unittest.TestCase):
         self.assertEqual(state.created,
                          [{"mypath": "haso:10000/p/dev/1/Path"}])
         self.assertEqual(state.idsgroup["mypath"], True)
+
+    @unittest.skipIf(APP is None, "Qt is not available")
+    def test_datasources_not_created(self):
+        for method, group in [("_Storage__descgroups", "idsgroup"),
+                              ("_Storage__detgroups", "dsgroup")]:
+            state = FailingState()
+            storage = StorageModule.Storage.__new__(StorageModule.Storage)
+            Qt.QObject.__init__(storage)
+            storage.ui = UI()
+            storage.state = state
+            FakeMessageBox.warnings = []
+            orig = StorageModule.GroupsDlg, StorageModule.MessageBox
+            StorageModule.GroupsDlg = FakeGroupsDlg2
+            StorageModule.MessageBox = FakeMessageBox
+            try:
+                getattr(storage, method)()
+            finally:
+                StorageModule.GroupsDlg, StorageModule.MessageBox = orig
+            self.assertEqual(
+                state.created,
+                [{"mypath": "haso:10000/p/dev/1/Path", "mybad": "Path"}])
+            # the error of the server is shown
+            self.assertEqual(len(FakeMessageBox.warnings), 1)
+            self.assertEqual(
+                FakeMessageBox.warnings[0][0],
+                "NXSelector: Error in creating DataSources")
+            self.assertTrue("mybad: Path" in FakeMessageBox.warnings[0][1])
+            # only the created datasource is added to the group
+            grp = getattr(state, group)
+            self.assertTrue("mypath" in grp)
+            self.assertTrue("mybad" not in grp)
 
 
 if __name__ == '__main__':

@@ -496,10 +496,14 @@ class ServerState(Qt.QObject):
         """
         if not self.__dp:
             self.setServer()
-        self.__command(self.__dp, "createDataSources",
-                       str(json.dumps(datasources)))
-        self.__fetchConfiguration()
-        self.avdslist = self.__getList("availableDataSources")
+        try:
+            self.__command(self.__dp, "createDataSources",
+                           str(json.dumps(datasources)))
+        finally:
+            # the other datasources are created also when some sources
+            # cannot be created
+            self.__fetchConfiguration()
+            self.avdslist = self.__getList("availableDataSources")
         self.dsdescription = self.__getList(
             "dataSourceDescription", argin=self.avdslist)
 
