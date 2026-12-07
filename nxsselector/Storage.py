@@ -469,6 +469,7 @@ class Storage(Qt.QObject):
         dform.widget.canfailflags = self.state.labelcanfailflags
         dform.widget.types = self.state.labeltypes
         dform.widget.units = self.state.labelunits
+        dform.widget.plottypes = self.state.labelplottypes
 
         dform.available_names = list((set(self.state.labels.values())
                                       | set(self.state.avdslist)))
