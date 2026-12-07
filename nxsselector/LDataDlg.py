@@ -59,6 +59,8 @@ class LDataDlg(Qt.QDialog):
         self.shape = None
         #: (:obj:`str`) nexus data type
         self.dtype = ''
+        #: (:obj:`str`) data units
+        self.units = ''
         #: (:obj:`bool`) if nxdata link should be created
         self.link = None
         #: (:obj:`bool`) if spock scan output should be shown
@@ -72,8 +74,8 @@ class LDataDlg(Qt.QDialog):
         #: (:obj:`list` <:obj:`str` > ) available variable names
         self.available_names = None
         #: (:obj:`list` <:obj:`str` > ) special variable names
-        self.special = ["shape", "data_type", "nexus_path", "canfail",
-                        "link", "output",
+        self.special = ["shape", "data_type", "data_units", "nexus_path",
+                        "canfail", "link", "output",
                         "value_ref_enabled", "value_ref_pattern"]
         #: (:obj:`dict` <:obj:`str` , :obj:`str` or :obj:`unicode`> ) \
         #:     (name, value) variable dictionary
@@ -171,6 +173,7 @@ class LDataDlg(Qt.QDialog):
         self.ui.shapeLineEdit.setText(
             str(str(shape)))
         self.ui.typeLineEdit.setText(str(str(self.dtype or "")))
+        self.ui.unitsLineEdit.setText(str(str(self.units or "")))
 
         cid = self.ui.linkComboBox.findText(
             str(self.__linkText(self.link)))
@@ -276,6 +279,7 @@ class LDataDlg(Qt.QDialog):
         self.path = str(self.ui.pathLineEdit.text())
         self.refpattern = str(self.ui.refpatternLineEdit.text())
         self.dtype = str(self.ui.typeLineEdit.text())
+        self.units = str(self.ui.unitsLineEdit.text()).strip()
         tshape = str(self.ui.shapeLineEdit.text()).replace("None", "null")
         try:
             if not tshape:

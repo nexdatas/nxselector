@@ -110,6 +110,9 @@ class PropertiesWg(Qt.QWidget):
         #: (:obj:`dict` <:obj:`str`, :obj:`str`>) \
         #:    property (name, nexus type) dictionary
         self.types = {}
+        #: (:obj:`dict` <:obj:`str`, :obj:`str`>) \
+        #:    property (name, data units) dictionary
+        self.units = {}
         #: (:obj:`list` <:obj:`str`>) available names
         self.available_names = None
 
@@ -149,7 +152,8 @@ class PropertiesWg(Qt.QWidget):
                       set(self.outputs.keys()) |
                       set(self.refenableds.keys()) |
                       set(self.refpatterns.keys()) |
-                      set(self.types.keys()))
+                      set(self.types.keys()) |
+                      set(self.units.keys()))
 
     def __populateTable(self, selected=None):
         """ populates the group table
@@ -162,7 +166,7 @@ class PropertiesWg(Qt.QWidget):
         self.ui.tableWidget.setSortingEnabled(False)
         names = self.__names()
         self.ui.tableWidget.setRowCount(len(names))
-        headers = ["Name", "Type", "Shape",
+        headers = ["Name", "Type", "Units", "Shape",
                    "Output", "Link", "CanFail", "Path",
                    "RefEnabled", "RefPattern"]
         self.ui.tableWidget.setColumnCount(len(headers))
@@ -185,27 +189,30 @@ class PropertiesWg(Qt.QWidget):
             value = str(self.types[name]) \
                 if name in self.types.keys() else ''
             self.ui.tableWidget.setItem(row, 1, Qt.QTableWidgetItem(value))
+            value = str(self.units[name]) \
+                if name in self.units.keys() else ''
+            self.ui.tableWidget.setItem(row, 2, Qt.QTableWidgetItem(value))
             value = str(self.shapes[name]) \
                 if name in self.shapes.keys() else ''
-            self.ui.tableWidget.setItem(row, 2, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 3, Qt.QTableWidgetItem(value))
             value = str(self.outputs[name]) \
                 if name in self.outputs.keys() else ''
-            self.ui.tableWidget.setItem(row, 3, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 4, Qt.QTableWidgetItem(value))
             value = str(self.links[name]) \
                 if name in self.links.keys() else ''
-            self.ui.tableWidget.setItem(row, 4, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 5, Qt.QTableWidgetItem(value))
             value = str(self.canfailflags[name]) \
                 if name in self.canfailflags.keys() else ''
-            self.ui.tableWidget.setItem(row, 5, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 6, Qt.QTableWidgetItem(value))
             value = str(self.paths[name]) \
                 if name in self.paths.keys() else ''
-            self.ui.tableWidget.setItem(row, 6, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 7, Qt.QTableWidgetItem(value))
             value = str(self.refenableds[name]) \
                 if name in self.refenableds.keys() else ''
-            self.ui.tableWidget.setItem(row, 7, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 8, Qt.QTableWidgetItem(value))
             value = str(self.refpatterns[name]) \
                 if name in self.refpatterns.keys() else ''
-            self.ui.tableWidget.setItem(row, 8, Qt.QTableWidgetItem(value))
+            self.ui.tableWidget.setItem(row, 9, Qt.QTableWidgetItem(value))
         self.ui.tableWidget.resizeColumnsToContents()
         self.ui.tableWidget.setSelectionBehavior(
             Qt.QAbstractItemView.SelectRows)
@@ -261,6 +268,7 @@ class PropertiesWg(Qt.QWidget):
 
             self.__updateItem(name, form.path, self.paths)
             self.__updateItem(name, form.dtype, self.types)
+            self.__updateItem(name, form.units, self.units)
             self.__updateItem(name, form.shape, self.shapes)
             self.__updateItem(name, form.refpattern, self.refpatterns)
 
@@ -308,6 +316,8 @@ class PropertiesWg(Qt.QWidget):
         dform.label = name
         if name in self.types.keys():
             dform.dtype = self.types[name]
+        if name in self.units.keys():
+            dform.units = self.units[name]
         if name in self.shapes.keys():
             dform.shape = self.shapes[name]
         if name in self.links.keys():
@@ -343,6 +353,8 @@ class PropertiesWg(Qt.QWidget):
             return
         if name in self.types.keys():
             self.types.pop(name)
+        if name in self.units.keys():
+            self.units.pop(name)
         if name in self.shapes.keys():
             self.shapes.pop(name)
         if name in self.links.keys():

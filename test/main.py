@@ -26,6 +26,7 @@ import unittest
 import nxselector_test
 import checker_test
 import descerrors_test
+import units_test
 
 try:
     try:
@@ -175,6 +176,10 @@ def main():
     suite.addTests(
           unittest.defaultTestLoader.loadTestsFromModule(
               descerrors_test)
+    )
+    suite.addTests(
+          unittest.defaultTestLoader.loadTestsFromModule(
+              units_test)
     )
 
     # test runner

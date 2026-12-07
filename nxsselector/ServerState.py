@@ -389,6 +389,8 @@ class ServerState(Qt.QObject):
         self.labelshapes = {}
         #: (:obj:`dict` <:obj:`str` , :obj:`str`>) label nexus types
         self.labeltypes = {}
+        #: (:obj:`dict` <:obj:`str` , :obj:`str`>) label data units
+        self.labelunits = {}
 
         #: (:obj:`list`<:obj:`str`>) error list
         self.errors = []
@@ -412,7 +414,7 @@ class ServerState(Qt.QObject):
                                'filename'
                                ]
         self.channelprops = ["nexus_path", "link", "shape", "label",
-                             "data_type", "canfail", "output",
+                             "data_type", "data_units", "canfail", "output",
                              "value_ref_enabled", "value_ref_pattern"]
         self.extrachannelprops = ["synchronizer", "synchronization"]
         self.synchthread = SynchThread(self, self.server, self.mutex)
@@ -591,6 +593,10 @@ class ServerState(Qt.QObject):
             self.labeltypes = self.properties["data_type"]
         else:
             self.labeltypes = {}
+        if "data_units" in self.properties:
+            self.labelunits = self.properties["data_units"]
+        else:
+            self.labelunits = {}
         if "__controllers__" in self.properties:
             self.controllers = self.properties["__controllers__"]
         else:
@@ -616,6 +622,7 @@ class ServerState(Qt.QObject):
         self.properties["nexus_path"] = self.labelpaths
         self.properties["shape"] = self.labelshapes
         self.properties["data_type"] = self.labeltypes
+        self.properties["data_units"] = self.labelunits
 
     def fetchSettings(self):
         """ fetches configuration setting from server

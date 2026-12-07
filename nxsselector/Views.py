@@ -679,6 +679,7 @@ class CheckPropView(CheckDisView):
             if "__triggergatelist__" in prs:
                 dform.synchronizers = list(prs["__triggergatelist__"])
             dform.dtype = prs["data_type"] if "data_type" in prs else None
+            dform.units = prs.get("data_units")
             dform.shape = prs["shape"] if "shape" in prs else None
             dform.link = prs["link"] if "link" in prs else None
             dform.path = prs["nexus_path"] if "nexus_path" in prs else None
@@ -695,6 +696,8 @@ class CheckPropView(CheckDisView):
             if dform.exec_():
                 if "data_type" in prs:
                     prs["data_type"] = dform.dtype or None
+                if "data_units" in prs:
+                    prs["data_units"] = dform.units or None
                 prs["link"] = dform.link
                 prs["canfail"] = dform.canfail
                 prs["shape"] = dform.shape
