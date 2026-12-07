@@ -59,6 +59,10 @@ class LDataDlg(Qt.QDialog):
         self.shape = None
         #: (:obj:`str`) nexus data type
         self.dtype = ''
+        #: (:obj:`str`) data units
+        self.units = ''
+        #: (:obj:`int`) plot type, i.e. Spectrum (1), Image (2) or None
+        self.plottype = None
         #: (:obj:`bool`) if nxdata link should be created
         self.link = None
         #: (:obj:`bool`) if spock scan output should be shown
@@ -72,8 +76,8 @@ class LDataDlg(Qt.QDialog):
         #: (:obj:`list` <:obj:`str` > ) available variable names
         self.available_names = None
         #: (:obj:`list` <:obj:`str` > ) special variable names
-        self.special = ["shape", "data_type", "nexus_path", "canfail",
-                        "link", "output",
+        self.special = ["shape", "data_type", "data_units", "nexus_path",
+                        "plot_type", "canfail", "link", "output",
                         "value_ref_enabled", "value_ref_pattern"]
         #: (:obj:`dict` <:obj:`str` , :obj:`str` or :obj:`unicode`> ) \
         #:     (name, value) variable dictionary
@@ -140,6 +144,27 @@ class LDataDlg(Qt.QDialog):
                 return "False"
         return "Default"
 
+    #: (:obj:`list` <:obj:`str`>) plot type names of plot type values
+    PLOTTYPES = ["Default", "Spectrum", "Image"]
+
+    @classmethod
+    def __plottypeText(cls, value):
+        """ converts plot type value to string, i.e. Spectrum, Image
+        or Default
+
+        :param value: plot type value
+        :type value: :obj:`int` or `None`
+        :returns: Spectrum, Image or Default
+        :rtype: :obj:`str`
+        """
+        try:
+            value = int(value)
+        except (TypeError, ValueError):
+            return "Default"
+        if value in [1, 2]:
+            return cls.PLOTTYPES[value]
+        return "Default"
+
     @classmethod
     def __canfailText(cls, value):
         """ converts canfail value to string, i.e. True, Default
@@ -171,6 +196,7 @@ class LDataDlg(Qt.QDialog):
         self.ui.shapeLineEdit.setText(
             str(str(shape)))
         self.ui.typeLineEdit.setText(str(str(self.dtype or "")))
+        self.ui.unitsLineEdit.setText(str(str(self.units or "")))
 
         cid = self.ui.linkComboBox.findText(
             str(self.__linkText(self.link)))
@@ -189,6 +215,12 @@ class LDataDlg(Qt.QDialog):
         if cid < 0:
             cid = 0
         self.ui.refenabledComboBox.setCurrentIndex(cid)
+
+        cid = self.ui.plottypeComboBox.findText(
+            str(self.__plottypeText(self.plottype)))
+        if cid < 0:
+            cid = 0
+        self.ui.plottypeComboBox.setCurrentIndex(cid)
 
         cid = self.ui.canfailComboBox.findText(
             str(self.__canfailText(self.canfail)))
@@ -266,6 +298,12 @@ class LDataDlg(Qt.QDialog):
         else:
             self.refenabled = None
 
+        plottype = str(self.ui.plottypeComboBox.currentText())
+        if plottype in self.PLOTTYPES[1:]:
+            self.plottype = self.PLOTTYPES.index(plottype)
+        else:
+            self.plottype = None
+
         canfail = str(self.ui.canfailComboBox.currentText())
         if canfail == "True":
             self.canfail = True
@@ -276,6 +314,7 @@ class LDataDlg(Qt.QDialog):
         self.path = str(self.ui.pathLineEdit.text())
         self.refpattern = str(self.ui.refpatternLineEdit.text())
         self.dtype = str(self.ui.typeLineEdit.text())
+        self.units = str(self.ui.unitsLineEdit.text()).strip()
         tshape = str(self.ui.shapeLineEdit.text()).replace("None", "null")
         try:
             if not tshape:

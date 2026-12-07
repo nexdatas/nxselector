@@ -1,3 +1,9 @@
+2026-12-07 Jan Kotanski <jankotan@gmail.com>
+	* add the PlotType field of channel properties, i.e. Default, Spectrum or Image, to the property dialog of channels and to the Properties table, the plot_type channel property of NXSRecSelector (#2)
+	* add the Units field of channel properties, i.e. the data_units channel property of NXSRecSelector 4.19.0, to the property dialog of channels and to the Properties table (#3)
+	* describe in the ValueRefPattern tooltip that h5file references are stored as HDF5 virtual datasets (nxsrecselector#144)
+	* tagged as v3.29.0
+
 2026-11-27 Jan Kotanski <jankotan@gmail.com>
 	* ignore value_stream_ref and streamable keys of Sardana measurement groups with the blissdata publisher in comparisons
 	* compare all nested dictionaries of configurations, not only the first one

@@ -78,7 +78,7 @@
         </property>
         <item>
          <layout class="QGridLayout" name="gridLayout">
-          <item row="4" column="0">
+          <item row="6" column="0">
            <widget class="QLabel" name="linkLabel">
             <property name="text">
              <string>&amp;Link:</string>
@@ -88,7 +88,7 @@
             </property>
            </widget>
           </item>
-          <item row="6" column="0">
+          <item row="8" column="0">
            <widget class="QLabel" name="synchronizationLabel">
             <property name="text">
              <string>Synchronization:</string>
@@ -98,7 +98,7 @@
             </property>
            </widget>
           </item>
-          <item row="5" column="0">
+          <item row="7" column="0">
            <widget class="QLabel" name="canfailLabel">
             <property name="text">
              <string>CanFail:</string>
@@ -118,7 +118,7 @@
             </property>
            </widget>
           </item>
-          <item row="7" column="1">
+          <item row="9" column="1">
            <widget class="QComboBox" name="synchronizerComboBox">
             <property name="editable">
              <bool>false</bool>
@@ -130,7 +130,7 @@
             </item>
            </widget>
           </item>
-          <item row="6" column="1">
+          <item row="8" column="1">
            <widget class="QComboBox" name="synchronizationComboBox">
             <item>
              <property name="text">
@@ -149,7 +149,7 @@
             </item>
            </widget>
           </item>
-          <item row="4" column="1">
+          <item row="6" column="1">
            <widget class="QComboBox" name="linkComboBox">
             <item>
              <property name="text">
@@ -168,7 +168,7 @@
             </item>
            </widget>
           </item>
-          <item row="7" column="0">
+          <item row="9" column="0">
            <widget class="QLabel" name="synchronizerLabel">
             <property name="text">
              <string>Synchronizer:</string>
@@ -178,7 +178,7 @@
             </property>
            </widget>
           </item>
-          <item row="3" column="1">
+          <item row="5" column="1">
            <widget class="QComboBox" name="outputComboBox">
             <property name="toolTip">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show channel in the spock scan output&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -214,6 +214,61 @@
            <widget class="QLineEdit" name="typeLineEdit"/>
           </item>
           <item row="3" column="0">
+           <widget class="QLabel" name="unitsLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;units of the channel data, i.e. units of the channel attribute if empty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>&amp;Units:</string>
+            </property>
+            <property name="buddy">
+             <cstring>unitsLineEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLineEdit" name="unitsLineEdit">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;units of the channel data, i.e. units of the channel attribute if empty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="plottypeLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;plot type of the channel in the measurement group, i.e. Spectrum or Image, Default is defined by the channel shape&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Pl&amp;ot type:</string>
+            </property>
+            <property name="buddy">
+             <cstring>plottypeComboBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="plottypeComboBox">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;plot type of the channel in the measurement group, i.e. Spectrum or Image, Default is defined by the channel shape&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>Default</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Spectrum</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Image</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="0">
            <widget class="QLabel" name="outputLabel">
             <property name="toolTip">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show channel in the spock scan output&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -226,7 +281,7 @@
             </property>
            </widget>
           </item>
-          <item row="5" column="1">
+          <item row="7" column="1">
            <widget class="QComboBox" name="canfailComboBox">
             <item>
              <property name="text">
@@ -250,7 +305,7 @@
             </property>
            </widget>
           </item>
-          <item row="8" column="0">
+          <item row="10" column="0">
            <widget class="QLabel" name="refenabledLabel">
             <property name="toolTip">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable channel  value reference &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -263,7 +318,7 @@
             </property>
            </widget>
           </item>
-          <item row="8" column="1">
+          <item row="10" column="1">
            <widget class="QComboBox" name="refenabledComboBox">
             <property name="toolTip">
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable channel  value reference &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -290,7 +345,7 @@
         <item>
          <widget class="QLabel" name="refpatternLabel">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
           <property name="text">
            <string>ValueRefPattern:</string>
@@ -303,7 +358,7 @@
         <item>
          <widget class="QLineEdit" name="refpatternLineEdit">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>
@@ -399,6 +454,8 @@
   <tabstop>labelLineEdit</tabstop>
   <tabstop>shapeLineEdit</tabstop>
   <tabstop>typeLineEdit</tabstop>
+  <tabstop>unitsLineEdit</tabstop>
+  <tabstop>plottypeComboBox</tabstop>
   <tabstop>outputComboBox</tabstop>
   <tabstop>linkComboBox</tabstop>
   <tabstop>canfailComboBox</tabstop>
