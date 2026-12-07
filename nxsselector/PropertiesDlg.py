@@ -105,6 +105,9 @@ class PropertiesWg(Qt.QWidget):
         #: (:obj:`dict` <:obj:`str`, :obj:`bool`>) \
         #:    property (name, refenabled) dictionary
         self.refenableds = {}
+        #: (:obj:`dict` <:obj:`str`, :obj:`bool`>) \
+        #:    property (name, refvds) dictionary
+        self.refvdss = {}
         #: (:obj:`dict` <:obj:`str`, :obj:`str`>) \
         #:    property (name, refpattern) dictionary
         self.refpatterns = {}
@@ -159,6 +162,7 @@ class PropertiesWg(Qt.QWidget):
                       set(self.outputs.keys()) |
                       set(self.refenableds.keys()) |
                       set(self.refpatterns.keys()) |
+                      set(self.refvdss.keys()) |
                       set(self.types.keys()) |
                       set(self.units.keys()) |
                       set(self.plottypes.keys()))
@@ -176,7 +180,7 @@ class PropertiesWg(Qt.QWidget):
         self.ui.tableWidget.setRowCount(len(names))
         headers = ["Name", "Type", "Units", "PlotType", "Shape",
                    "Output", "Link", "CanFail", "Path",
-                   "RefEnabled", "RefPattern"]
+                   "RefEnabled", "RefPattern", "RefVDS"]
         self.ui.tableWidget.setColumnCount(len(headers))
         self.ui.tableWidget.setHorizontalHeaderLabels(headers)
         for row, name in enumerate(names):
@@ -223,6 +227,9 @@ class PropertiesWg(Qt.QWidget):
             value = str(self.refpatterns[name]) \
                 if name in self.refpatterns.keys() else ''
             self.ui.tableWidget.setItem(row, 10, Qt.QTableWidgetItem(value))
+            value = str(self.refvdss[name]) \
+                if name in self.refvdss.keys() else ''
+            self.ui.tableWidget.setItem(row, 11, Qt.QTableWidgetItem(value))
         self.ui.tableWidget.resizeColumnsToContents()
         self.ui.tableWidget.setSelectionBehavior(
             Qt.QAbstractItemView.SelectRows)
@@ -301,6 +308,12 @@ class PropertiesWg(Qt.QWidget):
             elif name:
                 self.refenableds[name] = form.refenabled
 
+            if form.refvds is None:
+                if name in self.refvdss.keys():
+                    self.refvdss.pop(name)
+            elif name:
+                self.refvdss[name] = form.refvds
+
             if form.canfail is None:
                 if name in self.canfailflags.keys():
                     self.canfailflags.pop(name)
@@ -339,6 +352,8 @@ class PropertiesWg(Qt.QWidget):
             dform.output = self.outputs[name]
         if name in self.refenableds.keys():
             dform.refenabled = self.refenableds[name]
+        if name in self.refvdss.keys():
+            dform.refvds = self.refvdss[name]
         if name in self.canfailflags.keys():
             dform.canfail = self.canfailflags[name]
         if name in self.paths.keys():
@@ -378,6 +393,8 @@ class PropertiesWg(Qt.QWidget):
             self.outputs.pop(name)
         if name in self.refenableds.keys():
             self.refenableds.pop(name)
+        if name in self.refvdss.keys():
+            self.refvdss.pop(name)
         if name in self.canfailflags.keys():
             self.canfailflags.pop(name)
         if name in self.paths.keys():

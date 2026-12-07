@@ -1,6 +1,8 @@
 2026-12-07 Jan Kotanski <jankotan@gmail.com>
+	* add the ValueRefVDS field of channel properties, i.e. the value_ref_vds channel property of NXSRecSelector which stores value references to HDF5 datasets as virtual datasets (True) or as reference strings (False), to the property dialog of channels and the RefVDS column of the channel property table (nxsrecselector#144)
+	* show and keep the Output, RefEnabled and RefPattern columns of the channel property table, which were not passed from the channel properties of the profile
 	* show errors of datasources which cannot be created by CreateDataSources of nxsrecselector in a message box instead of stopping the GUI, and do not add them to groups (#77)
-	* tagged as v3.29.1
+	* tagged as v3.30.0
 
 2026-12-07 Jan Kotanski <jankotan@gmail.com>
 	* add the PlotType field of channel properties, i.e. Default, Spectrum or Image, to the property dialog of channels and to the Properties table, the plot_type channel property of NXSRecSelector (#2)

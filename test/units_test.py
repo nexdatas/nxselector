@@ -127,6 +127,69 @@ class UnitsTest(unittest.TestCase):
         self.assertEqual(values, {"exp_c01": "Image", "exp_c02": "Spectrum",
                                   "exp_c03": ""})
 
+    def test_state_value_ref_vds(self):
+        state = ServerState.__new__(ServerState)
+        state.properties = {"value_ref_vds": {"lima": False}}
+        state.setProperties()
+        self.assertEqual(state.labelrefvdss, {"lima": False})
+        state.labelrefvdss["pilatus"] = True
+        state.getProperties()
+        self.assertEqual(state.properties["value_ref_vds"],
+                         {"lima": False, "pilatus": True})
+        state.properties = {}
+        state.setProperties()
+        self.assertEqual(state.labelrefvdss, {})
+
+    @unittest.skipIf(APP is None, "Qt is not available")
+    def test_dialog_value_ref_vds(self):
+        from nxsselector.LDataDlg import LDataDlg
+        for value, text, result in [
+                (None, "Default", None), (True, "True", True),
+                (False, "False", False), ("x", "Default", None)]:
+            dform = LDataDlg()
+            dform.label = "lima"
+            dform.refvds = value
+            dform.addVariables({"value_ref_vds": value, "myvar": "1"})
+            dform.createGUI()
+            # value_ref_vds is a channel property, not a variable
+            self.assertEqual(dform.variables, {"myvar": "1"})
+            self.assertEqual(dform.ui.refvdsComboBox.currentText(), text)
+            dform.accept()
+            self.assertEqual(dform.refvds, result)
+        dform = LDataDlg()
+        dform.label = "lima"
+        dform.createGUI()
+        dform.ui.refvdsComboBox.setCurrentIndex(
+            dform.ui.refvdsComboBox.findText("False"))
+        dform.accept()
+        self.assertEqual(dform.refvds, False)
+
+    @unittest.skipIf(APP is None, "Qt is not available")
+    def test_properties_table_value_refs(self):
+        from nxsselector.PropertiesDlg import PropertiesWg
+        wg = PropertiesWg()
+        wg.refenableds = {"lima": True}
+        wg.refpatterns = {"lima": "h5file:///a.h5::/data[{index}]"}
+        wg.refvdss = {"lima": False, "pilatus": True}
+        wg.createGUI()
+        table = wg.ui.tableWidget
+        headers = [table.horizontalHeaderItem(i).text()
+                   for i in range(table.columnCount())]
+        self.assertEqual(headers[-3:], ["RefEnabled", "RefPattern", "RefVDS"])
+        rows = dict((table.item(r, 0).text(), r)
+                    for r in range(table.rowCount()))
+        self.assertEqual(sorted(rows), ["lima", "pilatus"])
+        col = dict((hd, i) for i, hd in enumerate(headers))
+        self.assertEqual(table.item(rows["lima"], col["RefVDS"]).text(),
+                         "False")
+        self.assertEqual(table.item(rows["pilatus"], col["RefVDS"]).text(),
+                         "True")
+        self.assertEqual(
+            table.item(rows["lima"], col["RefPattern"]).text(),
+            "h5file:///a.h5::/data[{index}]")
+        self.assertEqual(
+            table.item(rows["pilatus"], col["RefEnabled"]).text(), "")
+
 
 if __name__ == '__main__':
     unittest.main()

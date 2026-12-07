@@ -71,6 +71,9 @@ class LDataDlg(Qt.QDialog):
         self.refenabled = None
         #: (:obj:`str`) value reference pattern
         self.refpattern = ''
+        #: (:obj:`bool`) if value references to HDF5 datasets are stored
+        #:    as a virtual dataset, None for the selector default
+        self.refvds = None
         #: (:obj:`bool`) if ds switched to CanFail mode
         self.canfail = None
         #: (:obj:`list` <:obj:`str` > ) available variable names
@@ -78,7 +81,8 @@ class LDataDlg(Qt.QDialog):
         #: (:obj:`list` <:obj:`str` > ) special variable names
         self.special = ["shape", "data_type", "data_units", "nexus_path",
                         "plot_type", "canfail", "link", "output",
-                        "value_ref_enabled", "value_ref_pattern"]
+                        "value_ref_enabled", "value_ref_pattern",
+                        "value_ref_vds"]
         #: (:obj:`dict` <:obj:`str` , :obj:`str` or :obj:`unicode`> ) \
         #:     (name, value) variable dictionary
         self.variables = {}
@@ -216,6 +220,12 @@ class LDataDlg(Qt.QDialog):
             cid = 0
         self.ui.refenabledComboBox.setCurrentIndex(cid)
 
+        cid = self.ui.refvdsComboBox.findText(
+            str(self.__refenabledText(self.refvds)))
+        if cid < 0:
+            cid = 0
+        self.ui.refvdsComboBox.setCurrentIndex(cid)
+
         cid = self.ui.plottypeComboBox.findText(
             str(self.__plottypeText(self.plottype)))
         if cid < 0:
@@ -297,6 +307,14 @@ class LDataDlg(Qt.QDialog):
             self.refenabled = False
         else:
             self.refenabled = None
+
+        refvds = str(self.ui.refvdsComboBox.currentText())
+        if refvds == "True":
+            self.refvds = True
+        elif refvds == "False":
+            self.refvds = False
+        else:
+            self.refvds = None
 
         plottype = str(self.ui.plottypeComboBox.currentText())
         if plottype in self.PLOTTYPES[1:]:

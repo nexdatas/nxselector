@@ -690,6 +690,7 @@ class CheckPropView(CheckDisView):
                 if "value_ref_enabled" in prs else None
             dform.refpattern = prs["value_ref_pattern"] \
                 if "value_ref_pattern" in prs else None
+            dform.refvds = prs.get("value_ref_vds")
             dform.addVariables(prs)
             dform.createGUI()
 
@@ -708,6 +709,8 @@ class CheckPropView(CheckDisView):
                 prs["output"] = dform.output
                 prs["value_ref_enabled"] = dform.refenabled
                 prs["value_ref_pattern"] = dform.refpattern or None
+                if "value_ref_vds" in prs:
+                    prs["value_ref_vds"] = dform.refvds
                 for nm, val in dform.variables.items():
                     prs[nm] = val
                 self.model.setData(ind5, (

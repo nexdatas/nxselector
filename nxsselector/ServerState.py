@@ -418,7 +418,8 @@ class ServerState(Qt.QObject):
         self.channelprops = ["nexus_path", "link", "shape", "label",
                              "data_type", "data_units", "plot_type",
                              "canfail", "output",
-                             "value_ref_enabled", "value_ref_pattern"]
+                             "value_ref_enabled", "value_ref_pattern",
+                             "value_ref_vds"]
         self.extrachannelprops = ["synchronizer", "synchronization"]
         self.synchthread = SynchThread(self, self.server, self.mutex)
 
@@ -592,6 +593,10 @@ class ServerState(Qt.QObject):
             self.labelrefpatterns = self.properties["value_ref_pattern"]
         else:
             self.labelrefpatterns = {}
+        if "value_ref_vds" in self.properties:
+            self.labelrefvdss = self.properties["value_ref_vds"]
+        else:
+            self.labelrefvdss = {}
         if "shape" in self.properties:
             self.labelshapes = self.properties["shape"]
         else:
@@ -629,6 +634,7 @@ class ServerState(Qt.QObject):
         self.properties["output"] = self.labeloutputs
         self.properties["value_ref_enabled"] = self.labelrefenableds
         self.properties["value_ref_pattern"] = self.labelrefpatterns
+        self.properties["value_ref_vds"] = self.labelrefvdss
         self.properties["canfail"] = self.labelcanfailflags
         self.properties["nexus_path"] = self.labelpaths
         self.properties["shape"] = self.labelshapes

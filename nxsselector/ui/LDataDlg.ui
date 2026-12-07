@@ -340,12 +340,47 @@
             </item>
            </widget>
           </item>
+          <item row="11" column="0">
+           <widget class="QLabel" name="refvdsLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Store value references of the channel to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt; or h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;[&amp;lt;frame index&amp;gt;], as an HDF5 virtual dataset of the referenced frames (True) or as one reference string per scan point (False)&lt;/p&gt;&lt;p&gt;Default: the ValueRefVDS property of NXSRecSelector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>ValueRef&amp;VDS:</string>
+            </property>
+            <property name="buddy">
+             <cstring>refvdsComboBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="1">
+           <widget class="QComboBox" name="refvdsComboBox">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Store value references of the channel to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt; or h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;[&amp;lt;frame index&amp;gt;], as an HDF5 virtual dataset of the referenced frames (True) or as one reference string per scan point (False)&lt;/p&gt;&lt;p&gt;Default: the ValueRefVDS property of NXSRecSelector&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <item>
+             <property name="text">
+              <string>Default</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>True</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>False</string>
+             </property>
+            </item>
+           </widget>
+          </item>
          </layout>
         </item>
         <item>
          <widget class="QLabel" name="refpatternLabel">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt; or h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;[&amp;lt;frame index&amp;gt;] of multi-frame datasets, are stored as HDF5 virtual datasets of the referenced frames (see ValueRefVDS), other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
           <property name="text">
            <string>ValueRefPattern:</string>
@@ -358,7 +393,7 @@
         <item>
          <widget class="QLineEdit" name="refpatternLineEdit">
           <property name="toolTip">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;, are stored as HDF5 virtual datasets of the referenced frames, other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;value reference pattern of the channel&lt;/p&gt;&lt;p&gt;References to HDF5 datasets, i.e. h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt; or h5file://&amp;lt;file&amp;gt;::&amp;lt;dataset&amp;gt;[&amp;lt;frame index&amp;gt;] of multi-frame datasets, are stored as HDF5 virtual datasets of the referenced frames (see ValueRefVDS), other references as one string per scan point&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
         </item>
@@ -462,6 +497,7 @@
   <tabstop>synchronizationComboBox</tabstop>
   <tabstop>synchronizerComboBox</tabstop>
   <tabstop>refenabledComboBox</tabstop>
+  <tabstop>refvdsComboBox</tabstop>
   <tabstop>refpatternLineEdit</tabstop>
   <tabstop>pathLineEdit</tabstop>
  </tabstops>
