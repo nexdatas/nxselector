@@ -375,12 +375,33 @@ class Storage(Qt.QObject):
         dform.createGUI()
         dform.exec_()
         if dform.dirty:
-            if dform.newdatasources:
-                self.state.createDataSources(dform.newdatasources)
+            self.__createDataSources(dform)
             self.__updateGroup(self.state.cpgroup, dform.components, False)
             self.__updateGroup(self.state.dsgroup, dform.datasources, False)
             self.resetViews.emit()
             self.dirty.emit()
+
+    def __createDataSources(self, dform):
+        """ creates new datasources of the groups dialog and shows errors
+            of sources which cannot be created
+
+        :param dform: groups dialog
+        :type dform: :class:`nxsselector.GroupsDlg.GroupsDlg`
+        """
+        if not dform.newdatasources:
+            return
+        try:
+            self.state.createDataSources(dform.newdatasources)
+        except Exception as e:
+            text = MessageBox.getText("Problems in creating DataSources", e)
+            MessageBox.warning(
+                self.ui.storage,
+                "NXSelector: Error in creating DataSources",
+                text, "%s" % str(e))
+            # datasources which have not been created are not selected
+            for name in dform.newdatasources:
+                if name not in (self.state.avdslist or []):
+                    dform.datasources.pop(name, None)
 
     def __descgroups(self):
         """ changes descriptive component groups
@@ -415,8 +436,7 @@ class Storage(Qt.QObject):
         dform.createGUI()
         dform.exec_()
         if dform.dirty:
-            if dform.newdatasources:
-                self.state.createDataSources(dform.newdatasources)
+            self.__createDataSources(dform)
             self.__updateGroup(self.state.acpgroup, dform.components, True)
             self.__updateGroup(self.state.idsgroup, dform.datasources, True)
             self.resetViews.emit()
