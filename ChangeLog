@@ -1,5 +1,6 @@
 2026-12-07 Jan Kotanski <jankotan@gmail.com>
 	* add the Units field of channel properties, i.e. the data_units channel property of NXSRecSelector 4.19.0, to the property dialog of channels and to the Properties table (#3)
+	* tagged as v3.29.0
 
 2026-11-27 Jan Kotanski <jankotan@gmail.com>
 	* ignore value_stream_ref and streamable keys of Sardana measurement groups with the blissdata publisher in comparisons
