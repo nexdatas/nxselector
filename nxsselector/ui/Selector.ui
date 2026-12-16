@@ -764,6 +764,33 @@ Additionally user can add some additional data , e.g. comments.</string>
                   </layout>
                  </item>
                  <item>
+                  <layout class="QHBoxLayout" name="blissdataNeXusHorizontalLayout">
+                   <item>
+                    <widget class="QCheckBox" name="blissdataNeXusCheckBox">
+                     <property name="toolTip">
+                      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At Apply set the NeXus options of the Sardana Blissdata publisher from ScanFile: BlissdataH5Map to nxs, and nx_save to True and nx_scan_file to the NeXus file of ScanFile in NexusWriterOpts. The other options of NexusWriterOpts, e.g. nx_single_file, are kept. A {ScanID} field in the file name requires nx_single_file True.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                     </property>
+                     <property name="text">
+                      <string>Set Blissdata NeXus options</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="blissdataNeXusHorizontalSpacer">
+                     <property name="orientation">
+                      <enum>Qt::Horizontal</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>40</width>
+                       <height>20</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
                   <spacer name="verticalSpacer_7">
                    <property name="orientation">
                     <enum>Qt::Vertical</enum>
@@ -1404,6 +1431,7 @@ Component items are defined by list of names in a UNIX wildcard format, i.e. [&q
   <tabstop>fontSizeSpinBox</tabstop>
   <tabstop>fileExtScanCheckBox</tabstop>
   <tabstop>scanIDEditableCheckBox</tabstop>
+  <tabstop>blissdataNeXusCheckBox</tabstop>
   <tabstop>scanFileExtEditableCheckBox</tabstop>
   <tabstop>scanDirEditableCheckBox</tabstop>
   <tabstop>specialCharactersLineEdit</tabstop>

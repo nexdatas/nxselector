@@ -113,6 +113,8 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
         TaurusBaseWidget.__init__(self, 'NXSExpDescriptionEditor')
         self.setWindowFlags(Qt.Qt.Window)
         self.loadUi()
+        # shown when the MacroServer supports the Blissdata publisher
+        self.ui.blissdataNeXusCheckBox.hide()
         self.debug("SELECTOR load")
         if umode != 'administrator':
             self.ui.tabWidget.removeTab(4)
@@ -294,6 +296,15 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
                     'Preferences/ScanDirEditable', 2).toInt()[0])
         self.state.scanDirEditable = bool(scanDirEditable)
 
+        try:
+            blissdataNeXus = int(
+                settings.value('Preferences/BlissdataNeXus', 0))
+        except Exception:
+            blissdataNeXus = int(
+                settings.value(
+                    'Preferences/BlissdataNeXus', 0).toInt()[0])
+        self.state.blissdataNeXus = 2 if blissdataNeXus else 0
+
         cnffile = settings.value("Selector/CnfFile", "./")
         if hasattr(cnffile, "toString"):
             self.cnfFile = str(cnffile.toString())
@@ -457,6 +468,8 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
                 settings.value('Preferences/ScanDirEditable', 2).toInt()[0]))
         self.ui.scanDirEditableCheckBox.setChecked(
             self.state.scanDirEditable != 0)
+        self.ui.blissdataNeXusCheckBox.setChecked(
+            self.state.blissdataNeXus != 0)
 
         self.__settingsloaded = True
         self.__skipconfig = False
@@ -579,6 +592,9 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
         self.ui.scanDirEditableCheckBox.setChecked(
             self.state.scanDirEditable != 0)
 
+        self.ui.blissdataNeXusCheckBox.setChecked(
+            self.state.blissdataNeXus != 0)
+
     def __hideWidgets(self):
         """ hides widgets according to set user mode
         """
@@ -647,6 +663,9 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
 
         self.ui.scanDirEditableCheckBox.stateChanged.connect(
             self.__scanDirEditableChanged)
+
+        self.ui.blissdataNeXusCheckBox.stateChanged.connect(
+            self.__blissdataNeXusChanged)
 
         self.detectors.dirty.connect(self.setDirty)
         self.preferences.dirty.connect(self.setDirty)
@@ -747,6 +766,9 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
         settings.setValue(
             "Preferences/ScanDirEditable",
             (2 if self.ui.scanDirEditableCheckBox.isChecked() else 0))
+        settings.setValue(
+            "Preferences/BlissdataNeXus",
+            (2 if self.ui.blissdataNeXusCheckBox.isChecked() else 0))
         settings.setValue(
             "Preferences/Groups",
             (str(self.preferences.mgroups)))
@@ -1006,6 +1028,8 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
                 text, str(value))
         for tab in self.tabs:
             tab.reset()
+        self.ui.blissdataNeXusCheckBox.setVisible(
+            bool(self.state.blissdataSupported))
         logger.debug("reset selector ended")
 
     def closeReset(self):
@@ -1445,6 +1469,21 @@ class Selector(Qt.QDialog, TaurusBaseWidget):
         self.state.scanDirEditable = state
         self.storage.updateForm(self.scanFileExtStatus != 0)
         self.setDirty(self.__dirty)
+
+    @Qt.pyqtSlot(int)
+    def __blissdataNeXusChanged(self, state):
+        """  sets the NeXus options of the sardana Blissdata publisher,
+        i.e. BlissdataH5Map and NexusWriterOpts, from ScanFile at Apply
+
+        :param state:  status state
+        :type index: :obj:`int`
+        """
+        changed = bool(self.state.blissdataNeXus) != bool(state)
+        self.state.blissdataNeXus = state
+        if changed and self.__settingsloaded:
+            self.setDirty()
+        else:
+            self.setDirty(self.__dirty)
 
     def closeApply(self):
         """ close action for apply command """

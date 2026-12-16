@@ -20,6 +20,7 @@
 """ state of recorder server """
 
 import json
+import os
 import time
 import subprocess
 
@@ -38,6 +39,10 @@ except Exception:
 import logging
 #: (:obj:`logging.Logger`) logger object
 logger = logging.getLogger(__name__)
+
+#: (:obj:`tuple` <:obj:`str`>) NeXus file extensions of ScanFile,
+#: as in the sardana Blissdata publisher
+NEXUS_EXTENSIONS = (".h5", ".hdf5", ".nxs", ".nx")
 
 
 class Checker(object):
@@ -290,6 +295,12 @@ class ServerState(Qt.QObject):
         self.scanFileExtEditable = 2
         #: (:obj:`int`) editable scanDir
         self.scanDirEditable = 2
+        #: (:obj:`int`) set the NeXus options of the sardana Blissdata
+        #: publisher, i.e. BlissdataH5Map and NexusWriterOpts, from ScanFile
+        self.blissdataNeXus = 0
+        #: (:obj:`bool`) the MacroServer supports the sardana Blissdata
+        #: publisher, i.e. it has the nexus_writer_settings macro
+        self.blissdataSupported = False
 
         #: (:obj:`list`<:obj:`str`>) timers
         self.timers = []
@@ -688,6 +699,7 @@ class ServerState(Qt.QObject):
 
         self.__fetchFileData()
         self.fetchEnvData()
+        self.blissdataSupported = self.isBlissdataSupported()
         if self.notimerresctriction:
             # old version to check
             self.atlist = list(set(self.atlist) | set(self.timers))
@@ -759,8 +771,53 @@ class ServerState(Qt.QObject):
         value = {}
         for var, attr in params.items():
             value[var] = getattr(self, attr)
+        blissdata = bool(self.blissdataNeXus and self.blissdataSupported)
+        if blissdata:
+            value["BlissdataH5Map"] = "nxs"
         jvalue = json.dumps(value)
         self.scanID = self.__command(self.__dp, "setScanEnvVariables", jvalue)
+        logger.debug("Store Env: %s" % (jvalue))
+        if blissdata:
+            self.__storeNexusWriterOpts()
+
+    @classmethod
+    def nexusScanFile(cls, scanFile):
+        """ provides the NeXus file of the scan files
+
+        :param scanFile: scan file names
+        :type scanFile: :obj:`list` <:obj:`str`> or :obj:`str`
+        :returns: the first NeXus file or None
+        :rtype: :obj:`str`
+        """
+        if isinstance(scanFile, str):
+            scanFile = [scanFile]
+        for name in scanFile or []:
+            if isinstance(name, str) and \
+               os.path.splitext(name)[1].lower() in NEXUS_EXTENSIONS:
+                return name
+
+    def __storeNexusWriterOpts(self):
+        """ updates NexusWriterOpts of the sardana Blissdata publisher,
+        i.e. sets nx_save and nx_scan_file to the NeXus file of ScanFile
+        and keeps its other options
+        """
+        jvalue = self.__command(self.__dp, "scanEnvVariables")
+        env = json.loads(jvalue) if jvalue else {}
+        if "BlissdataH5Map" not in env:
+            # nxsrecselector < 4.21.0 does not provide NexusWriterOpts,
+            # so it is not overwritten
+            logger.warning(
+                "NexusWriterOpts not updated: nxsrecselector does not "
+                "provide the Blissdata NeXus options")
+            return
+        opts = env.get("NexusWriterOpts")
+        opts = dict(opts) if isinstance(opts, dict) else {}
+        opts["nx_save"] = True
+        nexusfile = self.nexusScanFile(self.scanFile)
+        if nexusfile:
+            opts["nx_scan_file"] = nexusfile
+        jvalue = json.dumps({"NexusWriterOpts": opts})
+        self.__command(self.__dp, "setScanEnvVariables", jvalue)
         logger.debug("Store Env: %s" % (jvalue))
 
     def __storeFileData(self):
@@ -1081,6 +1138,33 @@ class ServerState(Qt.QObject):
                             status = True
                             break
                 return status
+
+    def isBlissdataSupported(self):
+        """ checks if the MacroServer supports the sardana Blissdata
+        publisher, i.e. it has the nexus_writer_settings macro of sardana
+        with blissdata2
+
+        :returns: if the Blissdata publisher is supported
+        :rtype: :obj:`bool`
+        """
+        try:
+            if not self.__dp:
+                self.setServer()
+            if not self.usesMacroServer or \
+               not hasattr(self.__dp, "macroServer"):
+                return False
+            ms = str(self.__dp.macroServer)
+            if not ms:
+                return False
+            if ':' not in ms and hasattr(self.__dp, "get_db_host"):
+                ms = "%s:%s/%s" % (self.__dp.get_db_host(),
+                                   self.__dp.get_db_port(),
+                                   ms)
+            macros = self.__openProxy(ms).MacroList or []
+            return "nexus_writer_settings" in macros
+        except Exception as e:
+            logger.debug("Blissdata support not checked: %s" % str(e))
+            return False
 
     def isDoorRunning(self):
         """ check if any door server is running
