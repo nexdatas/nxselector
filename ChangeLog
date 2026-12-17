@@ -1,3 +1,8 @@
+2026-12-16 Jan Kotanski <jankotan@gmail.com>
+	* add the Set Blissdata NeXus options checkbox to the View preferences, i.e. at Apply set BlissdataH5Map to nxs, and nx_save to True and nx_scan_file to the NeXus file of ScanFile in NexusWriterOpts of the sardana Blissdata publisher, keeping its other options, e.g. nx_single_file (requires nxsrecselector >= 4.21.0 for NexusWriterOpts)
+	* show the Set Blissdata NeXus options checkbox only when the MacroServer supports the sardana Blissdata publisher, i.e. it has the nexus_writer_settings macro
+	* tagged as v3.31.0
+
 2026-12-07 Jan Kotanski <jankotan@gmail.com>
 	* add the ValueRefVDS field of channel properties, i.e. the value_ref_vds channel property of NXSRecSelector which stores value references to HDF5 datasets as virtual datasets (True) or as reference strings (False), to the property dialog of channels and the RefVDS column of the channel property table (nxsrecselector#144)
 	* show and keep the Output, RefEnabled and RefPattern columns of the channel property table, which were not passed from the channel properties of the profile

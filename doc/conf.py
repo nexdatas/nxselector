@@ -266,8 +266,9 @@ if os.getenv("NXSTOOLS_HIDE_VERSIONS") != 'TRUE':
     html_sidebars['**'].append('versions.html')
 
 html_context = {
-    "current_version": "v3.30.0",
+    "current_version": "v3.31.0",
     "docs_versions": [
+        "v3.31.0",
         "v3.30.0",
         "v3.29.0",
         "v3.28.1",
