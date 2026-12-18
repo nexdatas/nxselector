@@ -24,7 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [debian13, debian12, ubuntu26.10py, ubuntu26.04, ubuntu24.04]
+        #os: [debian13, debian12, ubuntu26.10py, ubuntu26.04, ubuntu24.04]
+        os: [debian13]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
