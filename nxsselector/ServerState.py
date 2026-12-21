@@ -442,7 +442,7 @@ class ServerState(Qt.QObject):
         """
         server = None
         try:
-            pipe = subprocess.Popen("ps -ef | grep 'NXSRecSelecto'",
+            pipe = subprocess.Popen("ps -efww | grep 'NXSRecSelecto'",
                                     stdout=subprocess.PIPE,
                                     shell=True, bufsize=10000).stdout
             res = str(pipe.read(), "utf8").split("\n")
