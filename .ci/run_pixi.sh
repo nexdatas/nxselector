@@ -21,7 +21,10 @@ docker exec  --user root ndts /usr/bin/mysql -e 'FLUSH PRIVILEGES'
 # docker exec  --user root ndts /bin/bash -c 'source /home/tango/.menv ; export MYSQL_PASSWORD="rootpw" ; "$MY_PREFIX"/bin/create_nxsconfig_db -x -d=nxsonfig -u=tango -p="$MY_PREFIX"'
 
 echo "run nxselector tests"
-docker exec  ndts /bin/bash -c 'source .sh.sh ;  echo "export MYTANGO_PREFIX=$CONDA_PREFIX/bin" > /home/tango/.env ;   python -m pip install . -vv --no-deps --no-build-isolation ;  QT_QPA_PLATFORM=offscreen python test'
+# pytest.main with os._exit: the exit status of pytest without the exit
+# handlers of the process, e.g. of pytango 10.0.2 with python 3.14, whose
+# C++ static destructor crashes after the interpreter finalization
+docker exec  ndts /bin/bash -c 'source .sh.sh ;  echo "export MYTANGO_PREFIX=$CONDA_PREFIX/bin" > /home/tango/.env ;   python -m pip install . -vv --no-deps --no-build-isolation ;  QT_QPA_PLATFORM=offscreen python -X faulthandler -c "import os, sys, pytest; r = pytest.main(sys.argv[1:]); sys.stdout.flush(); sys.stderr.flush(); os._exit(int(r))" -v -p no:cacheprovider test'
 
 ERROR=$?
 if [ $ERROR -ne "0" ]
