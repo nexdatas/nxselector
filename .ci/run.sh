@@ -39,9 +39,13 @@ BEFORE=$(processes | awk '{$1=""; print}')
 # -X faulthandler: the traceback of a crash, -v: the last test of a killed run,
 # COVERAGE_FILE: the coverage data not in the checkout, e.g. not blocking
 # git checkout gh-pages of the documentation steps
-LOG=$(mktemp)
-docker exec -e COVERAGE_FILE=/tmp/.coverage -e QT_QPA_PLATFORM=offscreen ndts python3 -X faulthandler -m pytest -v -p no:cacheprovider $COV test 2>&1 | tee "$LOG"
-ERR=${PIPESTATUS[0]}
+# pytest.main with os._exit: the exit status of pytest without the exit
+# handlers of the process, e.g. of pytango 10.0.2 with python 3.14 in
+# ubuntu26.04, whose C++ static destructor crashes after the interpreter
+# finalization (status 139), or the Qt shutdown of lavue
+RUNPYTEST='import os, sys, pytest; r = pytest.main(sys.argv[1:]); sys.stdout.flush(); sys.stderr.flush(); os._exit(int(r))'
+docker exec -e COVERAGE_FILE=/tmp/.coverage -e QT_QPA_PLATFORM=offscreen ndts python3 -X faulthandler -c "$RUNPYTEST" -v -p no:cacheprovider $COV test
+ERR=$?
 [ -n "$MONITOR" ] && kill $MONITOR 2> /dev/null
 
 # the processes started by the tests and still running, e.g. test servers
@@ -57,12 +61,4 @@ fi
 
 echo "ERROR: "$ERR
 
-# a crash at the exit only after a pytest summary without failures
-if [ "$ERR" = 139 ]; then
-    if grep -qE "^=+ .*[0-9]+ passed" "$LOG" && ! grep -qE "^=+ .*[0-9]+ (failed|errors?)\b" "$LOG"; then
-	echo "crash at the exit after the passed tests: ignored"
-	ERR=0
-    fi
-fi
-rm -f "$LOG"
 exit $ERR
